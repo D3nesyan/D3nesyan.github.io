@@ -2,11 +2,31 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+
+  
+
   <title>D3nesyan&#39;s Blog</title>
   
-  <script>document.documentElement.className += ' js';</script>
+
+  <meta property="og:title" content="D3nesyan&#39;s Blog">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="D3nesyan&#39;s Blog">
   
+  
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+
+  <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!window.__liquid) { document.documentElement.classList.remove('js'); }
+    }, 3000);
+  </script>
+
   <script>
     (function () {
       var def = "auto";
@@ -16,126 +36,196 @@
       var auto = def === 'auto';
       var prefersDark = window.matchMedia
         && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var theme = saved || (auto
-        ? (prefersDark ? 'dark' : 'light')
-        : def);
+      var next = saved || (auto ? (prefersDark ? 'dark' : 'light') : def);
       var el = document.documentElement;
-      el.setAttribute('data-theme', theme);
+      el.setAttribute('data-theme', next);
       el.setAttribute('data-auto', auto ? '1' : '0');
     })();
   </script>
-  
+
   
 <link rel="stylesheet" href="/css/style.css">
 
   <meta name="generator" content="Hexo 7.3.0">
 <style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head>
 
-<body class="has-dock">
-  <nav class="nav">
-  <div class="nav__inner">
-    <a class="nav__brand" href="/">D3nesyan&#39;s Blog</a>
-    <ul class="nav__links">
-      
-        <li><a href="/">首页</a></li>
-      
-        <li><a href="/archives/">归档</a></li>
-      
-        <li><a href="/about/">关于</a></li>
-      
-    </ul>
-    
-        <button class="nav__toggle nav__toggle--fallback"
-            type="button" data-theme-toggle aria-label="切换深浅色" aria-pressed="false">
-      <span class="nav__toggle-icon"></span>
-    </button>
-    
-  </div>
-</nav>
+<body data-page="index">
+  <a class="skip-link" href="#main">跳到正文</a>
 
-  <main class="main">
-    
-<section class="archive">
-  <h1 class="archive__title">归档</h1>
-  
-  <div class="archive__year" data-animate>
-    <h2 class="archive__year-label">2025</h2>
-    <ul class="archive__list">
-      
-      <li class="archive__item">
-        <time datetime="2025-08-03T11:47:51.000Z">08-03</time>
-        <a href="/2025/08/03/Welcome/">Welcome 欢迎</a>
-      </li>
-      
-    </ul>
+  <div class="stage" aria-hidden="true">
+    <div class="stage__grid"></div>
   </div>
-  
+
+  <header class="site-head" id="top">
+  <div class="site-head__bar glass" id="site-bar">
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="head-lens" x="-10%" y="-40%" width="120%" height="180%"
+              color-interpolation-filters="sRGB"></filter>
+    </svg>
+
+    <a class="brand" href="/" aria-label="D3nesyan&#39;s Blog">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span class="wordmark"><span class="wordmark__thin">D3nesyan&#39;s</span><span class="wordmark__bold">Blog</span></span>
+
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <span class="nav__lens" aria-hidden="true"></span>
+      
+
+  <a class="nav__link" href="/">首页</a>
+
+  <a class="nav__link" href="/archives/" aria-current="page">归档</a>
+
+  <a class="nav__link" href="/about/">关于</a>
+
+
+    </nav>
+
+    <div class="site-head__actions">
+      
+      <button class="switch" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅色" data-theme-toggle>
+        <span class="switch__thumb">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.1M12 19.3v2.1M4.4 4.4l1.5 1.5M18.1 18.1l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.4 19.6l1.5-1.5M18.1 5.9l1.5-1.5"/></svg>
+
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z"/></svg>
+
+        </span>
+      </button>
+      
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-haspopup="true"
+              aria-controls="mobile-menu" aria-label="打开菜单" data-menu-btn>
+        <span class="menu-btn__open"><svg class="icon icon--menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16"/></svg>
+</span>
+        <span class="menu-btn__close"><svg class="icon icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</span>
+      </button>
+    </div>
+
+    <span class="progress" aria-hidden="true"></span>
+  </div>
+
+  <div class="menu glass" id="mobile-menu" hidden>
+    <nav class="menu__nav" aria-label="移动端导航">
+      
+
+  <a class="menu__link" href="/">首页</a>
+
+  <a class="menu__link" href="/archives/" aria-current="page">归档</a>
+
+  <a class="menu__link" href="/about/">关于</a>
+
+
+    </nav>
+    <p class="menu__meta">记录与折腾。</p>
+  </div>
+</header>
+
+
+  <main class="main" id="main">
+    
+<section class="section archive">
+  <div class="section__inner">
+    <header class="archive__head">
+      <p class="eyebrow" data-animate>归档</p>
+      <h1 class="archive__title" data-animate>2025 年</h1>
+      <p class="archive__lead" data-animate>
+        共 1 篇文章，按时间排列。
+      </p>
+    </header>
+
+    <div class="archive__sheet" data-animate>
+      
+      <section class="archive__year">
+        <h2 class="archive__year-label mono">2025</h2>
+        <ul class="archive__list">
+          
+          <li>
+            <a class="archive__item" href="/2025/08/03/Welcome/">
+              <time class="mono" datetime="2025-08-03T11:47:51.000Z">08.03</time>
+              <span class="archive__name">Welcome 欢迎</span>
+              <span class="archive__arrow" aria-hidden="true">
+                <svg class="icon icon--arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+      </section>
+      
+    </div>
+  </div>
 </section>
 
   </main>
+
   <footer class="footer">
   <div class="footer__inner">
-    <p>&copy; 2023–2026 D3nesyan</p>
+    <div class="footer__brand">
+      <a class="footer__mark" href="/" aria-label="D3nesyan&#39;s Blog">
+        <span class="wordmark"><span class="wordmark__thin">D3nesyan&#39;s</span><span class="wordmark__bold">Blog</span></span>
+
+      </a>
+      <p class="footer__note">记录与折腾。</p>
+    </div>
+
+    <nav class="footer__nav" aria-label="页脚导航">
+      <p class="footer__label">站内</p>
+      
+        <a href="/">首页</a>
+      
+        <a href="/archives/">归档</a>
+      
+        <a href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="footer__meta">
+      <span class="mono">&copy; 2023–2026</span>
+      <span class="mono">由 Hexo 驱动</span>
+      <a class="footer__top" href="#top">回到顶部 <svg class="icon icon--arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4.8"/><path d="m5.6 11.2 6.4-6.4 6.4 6.4"/></svg>
+</a>
+    </div>
   </div>
 </footer>
 
   
-<svg class="dock__defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <filter id="dock-lens" x="-20%" y="-20%" width="140%" height="140%"
-          color-interpolation-filters="sRGB"></filter>
-  <filter id="dock-pill-lens" x="-40%" y="-40%" width="180%" height="180%"
-          color-interpolation-filters="sRGB"></filter>
-</svg>
+<div class="toolbar glass" id="toolbar" role="group" aria-label="快捷操作">
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="toolbar-lens" x="-30%" y="-30%" width="160%" height="160%"
+            color-interpolation-filters="sRGB"></filter>
+  </svg>
 
-<nav class="dock" id="dock" aria-label="快捷工具栏"
-     style="--dock-w: 60px; --dock-h: 44px;">
-  <div class="dock__inner">
-    <div class="dock__frost" aria-hidden="true"></div>
-    <div class="dock__pill" aria-hidden="true"></div>
-    
-      <a class="dock__item" href="/"
-         data-dock-label="首页" aria-label="首页">
-        <svg class="icon icon--home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.4 12 3l9 7.4"/><path d="M5.4 9.2V20a1 1 0 0 0 1 1h11.2a1 1 0 0 0 1-1V9.2"/></svg>
+  <button class="toolbar__btn" type="button" data-top aria-label="回到顶部">
+    <svg class="icon icon--arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4.8"/><path d="m5.6 11.2 6.4-6.4 6.4 6.4"/></svg>
 
-      </a>
-    
-      <a class="dock__item" href="/archives/"
-         data-dock-label="归档" aria-label="归档">
-        <svg class="icon icon--archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4.2" rx="1.2"/><path d="M5.2 8.2V20a1 1 0 0 0 1 1h11.6a1 1 0 0 0 1-1V8.2"/><path d="M10 12.4h4"/></svg>
+  </button>
 
-      </a>
-    
-      <a class="dock__item" href="/about/"
-         data-dock-label="关于" aria-label="关于">
-        <svg class="icon icon--user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.6c0-3.7 3.3-5.8 7.4-5.8s7.4 2.1 7.4 5.8"/></svg>
+  <button class="toolbar__btn" type="button" data-toc-toggle
+          aria-label="打开目录" aria-expanded="false" hidden>
+    <svg class="icon icon--toc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M4 12h16M4 18h12"/></svg>
 
-      </a>
-    
+  </button>
 
-    
-    <button class="dock__item dock__item--toggle" type="button" data-theme-toggle
-            data-dock-label="深浅色" aria-label="切换深浅色" aria-pressed="false">
-      <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
-
-      <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-
-    </button>
-    
-
-    <button class="dock__item" id="dock-top" type="button"
-            data-dock-label="回到顶部" aria-label="回到顶部">
-      <svg class="icon icon--up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4.6"/><path d="m5.4 11.2 6.6-6.6 6.6 6.6"/></svg>
-
-    </button>
-  </div>
-</nav>
+  
+  <button class="toolbar__btn" type="button" data-theme-toggle aria-label="切换深浅色">
+    <span class="toolbar__sun"><svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.1M12 19.3v2.1M4.4 4.4l1.5 1.5M18.1 18.1l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.4 19.6l1.5-1.5M18.1 5.9l1.5-1.5"/></svg>
+</span>
+    <span class="toolbar__moon"><svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z"/></svg>
+</span>
+  </button>
+  
+</div>
 
 
   
-<script src="/js/lens.js"></script>
+<script src="/js/glass.js"></script>
 
 
-<script src="/js/apple.js"></script>
+<script src="/js/app.js"></script>
 
 
 <!-- hexo injector body_end start --><script data-pjax src="https://registry.npmmirror.com/oh-my-live2d/latest/files"></script><script>const oml2d = OML2D.loadOml2d({libraryUrls:{"complete":"https://registry.npmmirror.com/oh-my-live2d/latest/files/lib/complete.js","cubism2":"https://registry.npmmirror.com/oh-my-live2d/latest/files/lib/cubism2.js","cubism5":"https://registry.npmmirror.com/oh-my-live2d/latest/files/lib/cubism5.js"},mobileDisplay:true,models:[{"path":"/live2d_models/assets/koharu.model.json","mobilePosition":[-10,23],"mobileScale":0.1,"mobileStageStyle":{"width":180,"height":166},"motionPreloadStrategy":"IDLE","position":[-10,35],"scale":0.15,"stageStyle":{"width":250,"height":250}},{"path":"/live2d_models/assets/koharu.model.json","scale":0.12,"position":[0,0],"stageStyle":{"width":250},"mobileScale":0.08,"mobilePosition":[0,0],"mobileStageStyle":{"width":180}},{"path":"/live2d_models/assets/koharu.model.json","scale":0.12,"position":[0,0],"mobileScale":0.08,"mobilePosition":[0,0],"mobileStageStyle":{"width":180},"stageStyle":{"width":250}}],parentElement:document.body,primaryColor:"var(--accent)",sayHello:false,tips:{style: {"width":230,"height":120,"left":"calc(50% - 20px)","top":"-100px"},mobileStyle: {"width":180,"height":80,"left":"calc(50% - 30px)","top":"-100px"},idleTips:{interval:15000,message:function(){
